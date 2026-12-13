@@ -30,15 +30,21 @@ public class ConfigReader {
 
     public static String getProperty(String key) {
 
-        String value = properties.getProperty(key);
+       // First check Java system properties
+    String value = System.getProperty(key);
 
-        if (value == null || value.trim().isEmpty()) {
+    // If not available, read from config.properties
+    if (value == null || value.trim().isEmpty()) {
+        value = properties.getProperty(key);
+    }
 
-            throw new RuntimeException(
-                "Property not found in config.properties: " + key
-            );
-        }
+    if (value == null || value.trim().isEmpty()) {
 
-        return value.trim();
+        throw new RuntimeException(
+                "Property not found: " + key
+        );
+    }
+
+    return value.trim();
     }
 }
