@@ -26,12 +26,18 @@ jobs:
       - name: Run Cucumber tests
         run: mvn clean test -Dheadless=true -Dbrowser=chrome
 
-      - name: Upload test reports
+            - name: Generate Allure HTML Report
+        if: always()
+        run: mvn io.qameta.allure:allure-maven:2.15.0:report
+
+
+            - name: Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cucumber-and-allure-reports
+          name: orangehrm-automation-reports
           path: |
             target/cucumber-reports/
             target/allure-results/
+            target/site/allure-maven-plugin/
           if-no-files-found: warn
