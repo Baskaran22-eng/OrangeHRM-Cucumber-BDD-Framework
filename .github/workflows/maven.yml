@@ -3,9 +3,9 @@ name: OrangeHRM Cucumber BDD - CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: ["main"]
   pull_request:
-    branches: [ "main" ]
+    branches: ["main"]
   workflow_dispatch:
 
 jobs:
@@ -26,12 +26,11 @@ jobs:
       - name: Run Cucumber tests
         run: mvn clean test -Dheadless=true -Dbrowser=chrome
 
-            - name: Generate Allure HTML Report
+      - name: Generate Allure HTML Report
         if: always()
         run: mvn io.qameta.allure:allure-maven:2.15.0:report
 
-
-            - name: Upload Test Reports
+      - name: Upload Test Reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
