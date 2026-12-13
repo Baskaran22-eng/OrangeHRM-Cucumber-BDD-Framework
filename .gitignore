@@ -1,0 +1,25 @@
+
+# Maven build output
+target/
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# VS Code
+.vscode/
+
+# IntelliJ
+.idea/
+
+# Java compiled files
+*.class
+
+# Log files
+*.log
+
+# Allure generated reports
+allure-report/
+# Local Allure CLI installation
+.allure/
