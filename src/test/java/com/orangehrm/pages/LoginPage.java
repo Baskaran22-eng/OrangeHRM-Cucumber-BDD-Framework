@@ -18,6 +18,10 @@ public class LoginPage extends BasePage {
     // Invalid login error message
     private final By loginError =By.cssSelector(".oxd-alert-content-text");
 
+    // Field-level validation messages
+    private final By usernameError = By.xpath("//div[@class='oxd-form-row']//span[@class='oxd-text oxd-text--span oxd-input-field-error-message oxd-input-group__message']");
+    private final By passwordError = By.xpath("//div[@class='oxd-form-row']//span[@class='oxd-text oxd-text--span oxd-input-field-error-message oxd-input-group__message']");
+
     // Constructor
     public LoginPage(WebDriver driver) {
         super(driver);
@@ -36,6 +40,14 @@ public class LoginPage extends BasePage {
         click(loginButton);
     }
 
+    public String getUsernameErrorMessage() {
+        return getText(usernameError);
+    }
+
+    public String getPasswordErrorMessage() {
+        return getText(passwordError);
+    }
+
     // Validation methods
     public boolean isDashboardDisplayed() {
         return isDisplayed(dashboardHeading);
@@ -49,10 +61,23 @@ public class LoginPage extends BasePage {
     return getText(loginError);
     }
 
-    // Complete login action
+    public boolean isUsernameErrorDisplayed() {
+        return isDisplayed(usernameError);
+    }
+
+    public boolean isPasswordErrorDisplayed() {
+        return isDisplayed(passwordError);
+    }
+
+    public boolean isLoginPageDisplayed() {
+        return isDisplayed(username);
+    }
+        // Complete login action
     public void login(String user, String pass) {
         enterUsername(user);
         enterPassword(pass);
         clickLogin();
     }
+
+
 }
