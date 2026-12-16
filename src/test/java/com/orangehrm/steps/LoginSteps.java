@@ -39,7 +39,16 @@ public void i_am_on_orangehrm_login_page() {
         loginPage.enterPassword(loginData.get("password"));
     }
 
+    @When("I enter username {string} and password {string}")
+
+public void i_enter_username_and_password(String username, String password) {
+
+    loginPage.enterUsername(username);
+    loginPage.enterPassword(password);
+}
+
     @And("I click the login button")
+
     public void i_click_the_login_button() {
 
         loginPage.clickLogin();
@@ -53,5 +62,18 @@ public void i_am_on_orangehrm_login_page() {
                 "Dashboard was not displayed after successful login"
         );
     }
+    @Then("I should see an error message {string}")
+public void i_should_see_an_error_message(String expectedMessage) {
+
+    Assertions.assertTrue(
+            loginPage.isLoginErrorDisplayed(),
+            "Invalid login error message was not displayed"
+    );
+    Assertions.assertEquals(
+            expectedMessage,
+            loginPage.getLoginErrorMessage(),
+            "The displayed error message does not match the expected message"
+    );
+}
 }
 

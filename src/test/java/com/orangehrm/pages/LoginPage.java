@@ -45,6 +45,10 @@ public class LoginPage extends BasePage {
         return isDisplayed(loginError);
     }
 
+    public String getLoginErrorMessage() {
+    return getText(loginError);
+    }
+
     // Complete login action
     public void login(String user, String pass) {
         enterUsername(user);
